@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DailyTask+</string>
+    <string name="add_task">Tambah Task</string>
+    <string name="title">Judul</string>
+    <string name="description">Deskripsi</string>
+    <string name="save">Simpan</string>
+    <string name="no_task">Belum ada task</string>
+    <string name="about">Tentang</string>
+    <string name="about_app">DailyTask+ adalah aplikasi produktivitas sederhana yang dirancang untuk membantu pengguna mengelola tugas harian secara lebih efisien. Pengguna dapat menambahkan tugas, menandai tugas penting, menambahkan gambar, dan mengatur aktivitas dengan lebih terstruktur.</string>
+    <string name="about_feature">Fitur: Manajemen tugas, penambahan gambar, penandaan tugas penting, dan berbagi tugas ke aplikasi lain.</string>
+    <string name="about_author">Dibuat oleh Dwi Alfa Rizki</string>
+    <string name="choose_image">Pilih Gambar</string>
+    <string name="error_empty">Harap isi semua field</string>
+    <string name="share">Bagikan</string>
+    <string name="delete">Hapus</string>
+    <string name="share_task">Bagikan Task</string>
+    <string name="important">Penting</string>
+    <string name="error_title_empty">Judul tidak boleh kosong</string>
+    <string name="error_description_empty">Deskripsi tidak boleh kosong</string>
+</resources>

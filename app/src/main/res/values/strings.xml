@@ -1,3 +1,20 @@
 <resources>
-    <string name="app_name">Ass1MobPro</string>
+    <string name="app_name">DailyTask+</string>
+    <string name="add_task">Add Task</string>
+    <string name="title">Title</string>
+    <string name="description">Description</string>
+    <string name="save">Save</string>
+    <string name="no_task">No tasks yet</string>
+    <string name="about">About</string>
+    <string name="about_app">DailyTask+ is a simple productivity application designed to help users manage their daily tasks efficiently. Users can add tasks, mark important items, attach images, and organize their activities in a structured way.</string>
+    <string name="about_feature">Features: Task management, image attachment, important marking, and task sharing via other applications.</string>
+    <string name="about_author">Created by Dwi Alfa Rizki</string>
+    <string name="choose_image">Choose Image</string>
+    <string name="error_empty">Please fill in all fields</string>
+    <string name="share">Share</string>
+    <string name="delete">Delete</string>
+    <string name="share_task">Share Task</string>
+    <string name="important">Important</string>
+    <string name="error_title_empty">Title cannot be empty</string>
+    <string name="error_description_empty">Description cannot be empty</string>
 </resources>
