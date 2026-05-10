@@ -20,24 +20,35 @@ import androidx.navigation.NavController
 import coil.compose.AsyncImage
 import com.dwialfa0010.ass1mobpro.R
 import com.dwialfa0010.ass1mobpro.model.Task
+import com.dwialfa0010.ass1mobpro.viewmodel.TaskViewModel
+import androidx.compose.ui.platform.LocalContext
+import android.content.Intent
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AddTaskScreen(navController: NavController, taskList: MutableList<Task>) {
-
+fun AddTaskScreen(navController: NavController, viewModel: TaskViewModel) {
     var title by remember { mutableStateOf("") }
     var description by remember { mutableStateOf("") }
     var imageUri by remember { mutableStateOf<Uri?>(null) }
     var isImportant by remember { mutableStateOf(false) }
     var errorMsg by remember { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
 
     val errorTitleEmpty = stringResource(R.string.error_title_empty)
     val errorDescEmpty = stringResource(R.string.error_description_empty)
 
     val launcher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.GetContent()
+        contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
-        imageUri = uri
+
+        uri?.let {
+
+            context.contentResolver.takePersistableUriPermission(
+                it,
+                Intent.FLAG_GRANT_READ_URI_PERMISSION
+            )
+            imageUri = it
+        }
     }
 
     Scaffold(
@@ -110,7 +121,7 @@ fun AddTaskScreen(navController: NavController, taskList: MutableList<Task>) {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            Button(onClick = { launcher.launch("image/*") }) {
+            Button(onClick = { launcher.launch(arrayOf("image/*")) }) {
                 Icon(Icons.Default.PhotoCamera, null)
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(stringResource(R.string.choose_image))
@@ -135,11 +146,19 @@ fun AddTaskScreen(navController: NavController, taskList: MutableList<Task>) {
                     when {
                         title.isBlank() -> errorMsg = errorTitleEmpty
                         description.isBlank() -> errorMsg = errorDescEmpty
+
                         else -> {
-                            taskList.add(
-                                0,
-                                Task(title, description, imageUri, System.currentTimeMillis(), isImportant)
+
+                            viewModel.insertTask(
+                                Task(
+                                    title = title,
+                                    description = description,
+                                    imageUri = imageUri?.toString(),
+                                    timestamp = System.currentTimeMillis(),
+                                    isImportant = isImportant
+                                )
                             )
+
                             navController.popBackStack()
                         }
                     }
