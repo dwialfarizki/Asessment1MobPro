@@ -51,7 +51,10 @@ fun DetailTaskScreen(
             topBar = {
                 TopAppBar(
                     title = {
-                        Text("Detail Task")
+                        Text(
+                            text = "Detail Task",
+                            color = MaterialTheme.colorScheme.onPrimary
+                        )
                     },
                     navigationIcon = {
                         IconButton(
@@ -61,10 +64,14 @@ fun DetailTaskScreen(
                         ) {
                             Icon(
                                 Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = null
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onPrimary
                             )
                         }
-                    }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.primary
+                    )
                 )
             }
         ) { paddingValues ->

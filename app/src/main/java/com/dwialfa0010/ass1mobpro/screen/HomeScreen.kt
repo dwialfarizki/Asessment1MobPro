@@ -57,6 +57,14 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import androidx.compose.foundation.lazy.grid.items as gridItems
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 
 fun formatDate(time: Long): String {
     val sdf = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.getDefault())
@@ -199,10 +207,9 @@ fun TaskItem(
 fun HomeScreen(navController: NavController, viewModel: TaskViewModel, homeViewModel: HomeViewModel) {
     val showList by homeViewModel.showList.collectAsState()
     val taskList by viewModel.allTasks.collectAsState(initial = emptyList())
-    val sortedTaskList = taskList.sortedWith(
-        compareByDescending<Task> { it.isImportant }
-            .thenByDescending { it.timestamp }
-    )
+    val sortedTaskList = taskList.sortedWith(compareByDescending<Task> { it.isImportant }.thenByDescending { it.timestamp })
+    var expanded by remember { mutableStateOf(false) }
+    val coroutineScope = rememberCoroutineScope()
 
     Scaffold(
         topBar = {
@@ -227,6 +234,62 @@ fun HomeScreen(navController: NavController, viewModel: TaskViewModel, homeViewM
                                 Icons.AutoMirrored.Filled.ViewList,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onPrimary
+                        )
+                    }
+
+                    IconButton(
+                        onClick = {
+                            expanded = true
+                        }
+                    ) {
+                        Icon(
+                            Icons.Default.Palette,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onPrimary
+                        )
+                    }
+
+                    DropdownMenu(
+                        expanded = expanded,
+                        onDismissRequest = {
+                            expanded = false
+                        }
+                    ) {
+
+                        DropdownMenuItem(
+                            text = {
+                                Text("Purple Theme")
+                            },
+                            onClick = {
+                                coroutineScope.launch {
+                                    homeViewModel.preference.saveTheme("purple")
+                                }
+                                expanded = false
+                            }
+                        )
+
+                        DropdownMenuItem(
+                            text = {
+                                Text("Blue Theme")
+                            },
+                            onClick = {
+                                coroutineScope.launch {
+                                    homeViewModel.preference.saveTheme("blue")
+                                }
+                                expanded = false
+                            }
+                        )
+
+                        DropdownMenuItem(
+                            text = {
+                                Text("Green Theme")
+                            },
+                            onClick = {
+                                coroutineScope.launch {
+                                    homeViewModel.preference.saveTheme("green")
+                                }
+                                expanded = false
+                            }
                         )
                     }
 

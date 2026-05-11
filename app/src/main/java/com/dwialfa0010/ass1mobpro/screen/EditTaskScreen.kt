@@ -38,7 +38,10 @@ fun EditTaskScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text("Edit Task")
+                    Text(
+                        text = "Edit Task",
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
                 },
                 navigationIcon = {
                     IconButton(
@@ -48,10 +51,14 @@ fun EditTaskScreen(
                     ) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = null
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onPrimary
                         )
                     }
-                }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primary
+                )
             )
         }
 

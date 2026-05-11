@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class HomeViewModel(
-    private val preference: ViewPreference
+    val preference: ViewPreference
 ) : ViewModel() {
 
     private val _showList = MutableStateFlow(true)
